@@ -724,6 +724,50 @@
   100% { transform: translate(110px, 35px) scale(1.04); }
 }
 
+/* ── Nieve de diciembre ── */
+.seasonal-snow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seasonal-snow-fall {
+  position: absolute;
+  top: -1rem;
+  left: var(--snow-left);
+  animation: snowFall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+.seasonal-snow-fall::before {
+  content: "";
+  display: block;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: var(--white);
+  opacity: var(--snow-opacity);
+  animation: snowDrift 7s ease-in-out var(--snow-delay) infinite alternate;
+}
+
+@keyframes snowFall {
+  to { transform: translateY(calc(100dvh + 2rem)); }
+}
+
+@keyframes snowDrift {
+  from { transform: translateX(calc(-1 * var(--snow-drift))); }
+  to { transform: translateX(var(--snow-drift)); }
+}
+
+@media (max-width: 767px) {
+  .seasonal-snow-fall:nth-child(even) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .seasonal-snow { display: none; }
+}
+
 /* ── Hero wordmark + logomark lockup ── */
 .hero-mark-wrap {
   display: flex;
@@ -732,10 +776,71 @@
 }
 
 .hero-mark {
+  position: relative;
+  width: clamp(64px, 12vw, 102px);
   flex-shrink: 0;
+  animation-delay: 0.35s;
   /* Ligero glow emerald para que el mark no compita con el wordmark pero
      tampoco desaparezca sobre el bg-dark. Consistente con --accent-soft. */
   filter: drop-shadow(0 0 18px rgba(93, 201, 168, 0.18));
+}
+
+.hero-mark > img { width: 100%; height: auto; }
+
+/* El gorro se engancha en la esquina superior del corchete izquierdo. */
+.hero-mark-hat {
+  display: none;
+  position: absolute;
+  width: 60%;
+  height: 36%;
+  top: -18%;
+  left: -35%;
+  pointer-events: none;
+  transform: rotate(-22deg);
+}
+
+main:has(> .seasonal-snow) .hero-mark-hat { display: block; }
+
+.hero-mark-hat > span {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 36% 81%, #6d1025 4%, transparent 39%),
+    radial-gradient(ellipse at 39% 21%, #f58084, transparent 54%),
+    linear-gradient(145deg, #c93f50 18%, #be263d 58%, #8b112a);
+  clip-path: polygon(
+    93% 87%, 42% 87%, 43% 73%, 41% 62%, 36% 57%, 30% 57%,
+    24% 63%, 19% 77%, 9% 76%, 8% 66%, 10% 54%, 14% 43%,
+    20% 33%, 28% 25%, 37% 19%, 46% 16%, 55% 17%, 64% 21%,
+    72% 28%, 79% 38%, 85% 51%, 89% 65%
+  );
+}
+
+.hero-mark-hat::before,
+.hero-mark-hat::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  border-radius: 999px;
+}
+
+.hero-mark-hat::before {
+  width: 59%;
+  height: 25%;
+  top: 75%;
+  left: 38%;
+  background: linear-gradient(175deg, #fffdf6 20%, #ede6e1 66%, #bdb6c0);
+  box-shadow: 0 1px 2px rgb(61 18 26 / 45%);
+}
+
+.hero-mark-hat::after {
+  width: 20%;
+  aspect-ratio: 1;
+  top: 65%;
+  left: 10%;
+  border-radius: 47% 53% 48% 52%;
+  background: radial-gradient(circle at 36% 29%, #fffdf7 25%, #e4dce1 66%, #b7afbd);
+  box-shadow: 0 1px 2px rgb(46 19 27 / 28%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1128,7 +1233,8 @@
 
 @media (max-width: 767px) {
   .community-hero { padding: 48px 0; }
-  .hero-slogan-anim { font-size: 12px !important; white-space: normal; }
+  .hero-mark-wrap { justify-content: center; }
+  .hero-slogan-anim { font-size: 12px !important; white-space: normal; text-align: center; }
   .hero-sub-anim { font-size: 17px !important; }
   .hero-actions-anim .btn-primary,
   .hero-actions-anim .btn-ghost { width: 100%; justify-content: center; }

@@ -68,19 +68,10 @@ export default function Hero({ aside }: { aside?: ReactNode }) {
     >
       <div>
         <div className="hero-mark-wrap mb-7">
-          <Image
-            src="/favicon.png"
-            alt=""
-            aria-hidden="true"
-            width={80}
-            height={80}
-            className="hero-mark shrink-0 fade-up"
-            style={{
-              width: "clamp(64px, 12vw, 102px)",
-              height: "clamp(64px, 12vw, 102px)",
-              animationDelay: "0.35s",
-            }}
-          />
+          <div className="hero-mark fade-up" aria-hidden="true">
+            <Image src="/favicon.png" alt="" width={102} height={102} />
+            <span className="hero-mark-hat"><span /></span>
+          </div>
           <h1
             aria-label="Spärck"
             className="text-white"

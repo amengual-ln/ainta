@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
+import Snow from "@/components/Snow";
 import Hero from "@/components/Hero";
 import Pillars from "@/components/Pillars";
 import NextEventCard from "@/components/NextEventCard";
@@ -27,6 +28,7 @@ export default async function HomePage() {
     <>
       <SiteHeader minimal />
       <main className="relative z-10 site-shell">
+        <Snow />
         <Hero aside={heroEvent ? <NextEventCard event={heroEvent} coverUrl={coverUrl} /> : null} />
         <Pillars />
         <OriginSection />

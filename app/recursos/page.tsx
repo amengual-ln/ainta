@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
+import Snow from "@/components/Snow";
 import Footer from "@/components/Footer";
 import ResourceGrid from "@/components/ResourceGrid";
 import CharTitle from "@/components/CharTitle";
@@ -20,6 +21,7 @@ export default function RecursosPage() {
     <>
       <SiteHeader />
       <main className="relative z-10 site-shell page-main">
+        <Snow />
         <header className="page-intro">
           <CharTitle as="h1">Recursos para aprender haciendo</CharTitle>
           <p>Cursos, guías y prácticas para avanzar desde los fundamentos hasta proyectos completos.</p>

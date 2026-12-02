@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
+import Snow from "@/components/Snow";
 import Footer from "@/components/Footer";
 import EventGrid from "@/components/EventGrid";
 import CharTitle from "@/components/CharTitle";
@@ -20,6 +21,7 @@ export default async function EventosPage() {
     <>
       <SiteHeader />
       <main className="relative z-10 site-shell page-main">
+        <Snow />
         <header className="page-intro">
           <CharTitle as="h1">Eventos de IA y datos</CharTitle>
           <p>Charlas, talleres y encuentros elegidos por su valor para aprender y conocer gente del ecosistema.</p>
